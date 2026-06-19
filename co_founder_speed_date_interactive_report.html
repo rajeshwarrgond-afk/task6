@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Catalyst | Co-Founder Speed Date & Hatchery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Radical Hell - Background: #121212, Primary: #FF3B30 (Crimson), Secondary: #34C759 (Electric Green), Accents: #007AFF (Hipster Blue) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121212;
+            color: #E5E5E5;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(30, 30, 30, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .neon-border-red { border-left: 4px solid #FF3B30; }
+        .neon-border-green { border-left: 4px solid #34C759; }
+        .neon-border-blue { border-left: 4px solid #007AFF; }
+
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 59, 48, 0.3);
+        }
+
+        .tab-active {
+            border-bottom: 2px solid #FF3B30;
+            color: #FF3B30;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #121212; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF3B30; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Application Structure Plan: 
+         1. Hero Section: Immediate visual impact with the "Radical Hook" and key event stats.
+         2. Interactive Journey Map: A step-by-step explainer of the participant flow (Matrix -> Algorithm -> Hatchery).
+         3. Resource & Operational Dashboard: Visualization of budget (Chart.js) and volunteer allocation to prove feasibility.
+         4. Matching Simulator: A simple interactive JS component that demonstrates the "Hustler/Hacker/Hipster" logic.
+         5. Roadmap: A vertical interactive timeline of the 5-week execution cycle.
+         This structure ensures the Cultural Committee sees both the "Wow" factor and the rigorous planning required to handle 'Hel(L)' logistics.
+    -->
+
+    <!-- Visualization & Content Choices: 
+         - Stats Dashboard: Quick info goals -> HTML/CSS counters -> High impact overview.
+         - Budget Breakdown: Compare goal -> Chart.js Donut -> Transparent financial planning.
+         - Resource Allocation: Organization goal -> Chart.js Bar -> Logical staffing proof.
+         - Execution Roadmap: Change goal -> Interactive vertical list -> Step-by-step feasibility.
+         - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. All icons are Unicode or CSS-styled HTML elements.
+    -->
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card rounded-none border-t-0 border-x-0 bg-opacity-90">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl font-extrabold text-red-500">HATCHERY</span>
+                <span class="text-xs border border-red-500 px-2 py-0.5 rounded text-red-500 uppercase tracking-widest font-bold">IIML Stage 6</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-semibold text-sm uppercase tracking-wide">
+                <a href="#vision" class="hover:text-red-500 transition-colors">Vision</a>
+                <a href="#journey" class="hover:text-red-500 transition-colors">Journey</a>
+                <a href="#ops" class="hover:text-red-500 transition-colors">Operations</a>
+                <a href="#impact" class="hover:text-red-500 transition-colors">Impact</a>
+            </div>
+            <button onclick="document.getElementById('simulator').scrollIntoView({behavior:'smooth'})" class="bg-red-600 text-white px-5 py-2 rounded-full text-xs font-bold uppercase btn-hover transition-all">Live Matcher</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="vision" class="pt-32 pb-20 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tighter uppercase leading-tight">
+                Where Complementary <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-green-500">Minds Collide.</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-gray-400 text-lg mb-10">
+                The Sixth Circle demands radical vision. We’ve built the matchmaking engine to erase section silos and channel envy into pure entrepreneurial ambition.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="glass-card p-6 neon-border-red">
+                    <div class="text-3xl font-bold text-red-500 mb-1">500+</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500 font-bold">Participants</div>
+                </div>
+                <div class="glass-card p-6 neon-border-green">
+                    <div class="text-3xl font-bold text-green-500 mb-1">100</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500 font-bold">High-Tables</div>
+                </div>
+                <div class="glass-card p-6 neon-border-blue">
+                    <div class="text-3xl font-bold text-blue-500 mb-1">Midnight</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500 font-bold">The Reveal</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Interactive Journey Section -->
+    <section id="journey" class="py-20 bg-black bg-opacity-40">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-4">The Catalyst Journey</h2>
+                <p class="text-gray-400 max-w-3xl">
+                    Every participant moves through a curated three-phase ecosystem. This section explains how we transition from raw networking to a formal business commitment by the end of the night.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="glass-card p-8 group hover:bg-zinc-800 transition-all cursor-pointer">
+                    <div class="w-12 h-12 bg-red-600 flex items-center justify-center rounded-lg mb-6 font-bold text-xl">1</div>
+                    <h3 class="text-xl font-bold mb-4 group-hover:text-red-500 transition-colors">Interaction Matrix</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        4-minute high-octane speed-dating rounds in the Samanjasya Grid. Hustlers meet Hackers and Hipsters. No resumes, just chemistry.
+                    </p>
+                    <ul class="text-xs space-y-2 text-gray-500 font-semibold uppercase">
+                        <li>● 6:00 PM - 9:00 PM</li>
+                        <li>● Color-Coded ID Badges</li>
+                        <li>● Skill-Based Matching</li>
+                    </ul>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="glass-card p-8 group hover:bg-zinc-800 transition-all cursor-pointer">
+                    <div class="w-12 h-12 bg-green-600 flex items-center justify-center rounded-lg mb-6 font-bold text-xl">2</div>
+                    <h3 class="text-xl font-bold mb-4 group-hover:text-green-500 transition-colors">Matching Algorithm</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Our proprietary web app tracks cross-section interest in real-time. Mutual interest triggers a "Co-Founding Union."
+                    </p>
+                    <ul class="text-xs space-y-2 text-gray-500 font-semibold uppercase">
+                        <li>● QR Code Log-ins</li>
+                        <li>● Instant Push Alerts</li>
+                        <li>● Cross-Section Analytics</li>
+                    </ul>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="glass-card p-8 group hover:bg-zinc-800 transition-all cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-600 flex items-center justify-center rounded-lg mb-6 font-bold text-xl">3</div>
+                    <h3 class="text-xl font-bold mb-4 group-hover:text-blue-500 transition-colors">Hatchery Lock-In</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Newly matched unions enter the Hatchery. Teams submit a 1-page Napkin Business Model to unlock the Elite Mixer.
+                    </p>
+                    <ul class="text-xs space-y-2 text-gray-500 font-semibold uppercase">
+                        <li>● 10:00 PM - Midnight</li>
+                        <li>● Napkin Canvas Submission</li>
+                        <li>● Late-Night MDC Mixer</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logistics Dashboard -->
+    <section id="ops" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-4 uppercase tracking-tight">Operations & Resource Stack</h2>
+                <p class="text-gray-400">
+                    Precision is paramount. Below is the allocation of our ₹2,50,000 budget and our 30-member volunteer workforce to ensure a seamless "Hel(L)" experience.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Budget Chart -->
+                <div class="glass-card p-8">
+                    <h3 class="text-lg font-bold mb-6 flex items-center">
+                        <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span> Budget Distribution
+                    </h3>
+                    <div class="chart-container">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                    <div id="budgetLegend" class="mt-6 grid grid-cols-2 gap-2 text-[10px] uppercase font-bold text-gray-500"></div>
+                </div>
+
+                <!-- Staffing Chart -->
+                <div class="glass-card p-8">
+                    <h3 class="text-lg font-bold mb-6 flex items-center">
+                        <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span> Volunteer Deployment
+                    </h3>
+                    <div class="chart-container">
+                        <canvas id="staffChart"></canvas>
+                    </div>
+                    <div class="mt-6 text-xs text-gray-400">
+                        *Deployment focuses on the Samanjasya Utility Hall (Zone A) and MDC Lawns (Zone B).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-time Matching Simulator -->
+    <section id="simulator" class="py-20 bg-zinc-900 border-y border-zinc-800">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Silhouette Matcher Preview</h2>
+            <p class="text-gray-400 mb-10">Select a tribe to see our matching logic in action. The app prioritizes complementary skill-sets (Hustler + Hacker + Hipster).</p>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="simulateMatch('Hustler')" class="px-6 py-3 rounded bg-red-600 text-white font-bold text-sm uppercase btn-hover">I'm a Hustler</button>
+                <button onclick="simulateMatch('Hacker')" class="px-6 py-3 rounded bg-green-600 text-white font-bold text-sm uppercase btn-hover">I'm a Hacker</button>
+                <button onclick="simulateMatch('Hipster')" class="px-6 py-3 rounded bg-blue-600 text-white font-bold text-sm uppercase btn-hover">I'm a Hipster</button>
+            </div>
+
+            <div id="simResult" class="glass-card p-8 min-h-[160px] flex items-center justify-center border-dashed border-2 border-zinc-700">
+                <div class="text-zinc-600 font-bold uppercase tracking-widest italic">Waiting for Tribe Selection...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline & Roadmap -->
+    <section id="roadmap" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-4 uppercase tracking-tight">The 5-Week Roadmap</h2>
+                <p class="text-gray-400">Our execution cycle ensures every operational risk is mitigated before the D-Day event on June 19th.</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Week 1-2 -->
+                <div class="glass-card p-6 flex flex-col md:flex-row md:items-center justify-between group hover:border-red-500 transition-colors">
+                    <div class="flex items-center space-x-6">
+                        <div class="text-4xl font-black text-zinc-800 group-hover:text-red-500 transition-colors">01</div>
+                        <div>
+                            <h4 class="font-bold text-lg">Foundations & Curation</h4>
+                            <p class="text-sm text-gray-500">Venue bookings and Alumni VC outreach.</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 md:mt-0 text-xs font-bold text-zinc-600 uppercase tracking-widest">Completed: 100%</div>
+                </div>
+
+                <!-- Week 3 -->
+                <div class="glass-card p-6 flex flex-col md:flex-row md:items-center justify-between group hover:border-red-500 transition-colors">
+                    <div class="flex items-center space-x-6">
+                        <div class="text-4xl font-black text-zinc-800 group-hover:text-red-500 transition-colors">02</div>
+                        <div>
+                            <h4 class="font-bold text-lg">The Teaser Campaign</h4>
+                            <p class="text-sm text-gray-500">"Who is your missing piece?" Tribe registrations open.</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 md:mt-0 text-xs font-bold text-zinc-600 uppercase tracking-widest">In Progress: 80%</div>
+                </div>
+
+                <!-- Week 4 -->
+                <div class="glass-card p-6 flex flex-col md:flex-row md:items-center justify-between group hover:border-red-500 transition-colors">
+                    <div class="flex items-center space-x-6">
+                        <div class="text-4xl font-black text-zinc-800 group-hover:text-red-500 transition-colors">03</div>
+                        <div>
+                            <h4 class="font-bold text-lg">Operational Dry-Run</h4>
+                            <p class="text-sm text-gray-500">App testing and Procurement of 500+ Skill Badges.</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 md:mt-0 text-xs font-bold text-zinc-600 uppercase tracking-widest">Upcoming</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-zinc-500 text-sm">
+            <p>&copy; 2024 Cultural Committee | Indian Institute of Management Lucknow</p>
+            <div class="mt-4 md:mt-0 space-x-6 font-bold uppercase tracking-tighter">
+                <span>Task6_TheRadicals</span>
+                <span class="text-red-500">Hel(L) Execution Unit</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data derived from the Source Report
+        const budgetData = {
+            labels: ['Catering (Fuel)', 'VC/Guest Logistics', 'AV & Venue', 'Production/Badges', 'Contingency', 'Tech Stack'],
+            values: [80000, 60000, 40000, 35000, 20000, 15000],
+            colors: ['#FF3B30', '#34C759', '#007AFF', '#FFD60A', '#AF52DE', '#5856D6']
+        };
+
+        const staffData = {
+            labels: ['Tech Support', 'Floor Ops', 'Guest Relations'],
+            values: [10, 12, 8],
+            colors: ['#FF3B30', '#34C759', '#007AFF']
+        };
+
+        // Initialize Charts
+        window.onload = function() {
+            // Budget Donut
+            const ctxBudget = document.getElementById('budgetChart').getContext('2d');
+            new Chart(ctxBudget, {
+                type: 'doughnut',
+                data: {
+                    labels: budgetData.labels,
+                    datasets: [{
+                        data: budgetData.values,
+                        backgroundColor: budgetData.colors,
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    cutout: '70%'
+                }
+            });
+
+            // Staff Bar
+            const ctxStaff = document.getElementById('staffChart').getContext('2d');
+            new Chart(ctxStaff, {
+                type: 'bar',
+                data: {
+                    labels: staffData.labels,
+                    datasets: [{
+                        label: 'Volunteers',
+                        data: staffData.values,
+                        backgroundColor: staffData.colors,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { 
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#666' }
+                        },
+                        x: { 
+                            grid: { display: false },
+                            ticks: { color: '#666' }
+                        }
+                    }
+                }
+            });
+
+            // Custom Legend
+            const legendDiv = document.getElementById('budgetLegend');
+            budgetData.labels.forEach((label, i) => {
+                legendDiv.innerHTML += `<div class="flex items-center"><span class="w-2 h-2 rounded-full mr-2" style="background:${budgetData.colors[i]}"></span>${label}: ₹${budgetData.values[i].toLocaleString()}</div>`;
+            });
+        };
+
+        // Interaction Simulator Logic
+        function simulateMatch(tribe) {
+            const resultBox = document.getElementById('simResult');
+            let matchText = "";
+            let colorClass = "";
+            let subText = "";
+
+            if (tribe === 'Hustler') {
+                matchText = "Match Successful!";
+                subText = "Pairing with 🟢 Hacker (Tech Product) from Section C. Synergy: High.";
+                colorClass = "text-green-500";
+            } else if (tribe === 'Hacker') {
+                matchText = "Match Successful!";
+                subText = "Pairing with 🔵 Hipster (UX Design) from ABM Batch. Synergy: High.";
+                colorClass = "text-blue-500";
+            } else {
+                matchText = "Match Successful!";
+                subText = "Pairing with 🔴 Hustler (Marketing Strategy) from Section B. Synergy: Disruptive.";
+                colorClass = "text-red-500";
+            }
+
+            resultBox.innerHTML = `
+                <div class="animate-pulse flex flex-col items-center">
+                    <div class="text-4xl font-black uppercase tracking-tighter ${colorClass} mb-2">${matchText}</div>
+                    <div class="text-sm text-zinc-400 font-medium">${subText}</div>
+                    <div class="mt-4 px-4 py-1 border border-zinc-700 rounded-full text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Proceed to Hatchery Zone A</div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
